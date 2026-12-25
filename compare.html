@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin Users prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<link rel="stylesheet" href="assets/shared.css?v=56">
+<style>
+body{height:100vh;display:flex;flex-direction:column;background:#111827;color:#fff;font-size:14px;line-height:20px;overflow:hidden}
+header{display:flex;align-items:center;gap:16px;padding:10px 16px;flex-wrap:wrap}
+nav,.seg{display:flex;gap:4px;flex-wrap:wrap}nav{flex:1}
+button,.back{border:0;background:none;color:#d0d5dd;border-radius:8px;padding:6px 12px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;text-decoration:none}
+button:hover,.back:hover{background:#1f2a3d;color:#fff}nav [aria-pressed=true]{background:#344054;color:#fff}
+.seg[hidden]{display:none}.seg{background:#1f2a3d;border-radius:10px;padding:3px}.seg [aria-pressed=true]{background:#fff;color:#111827}
+main{flex:1;min-height:0;display:flex;gap:8px;padding:0 8px 8px}
+figure{margin:0;flex:1;min-width:0;display:flex;flex-direction:column}figure[hidden]{display:none}
+figcaption{padding:2px 8px 8px;color:#d0d5dd}figcaption b{color:#fff;font-weight:600;margin-right:8px}
+.box{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:8px;background:#fff}
+iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}
+/* Bar hidden: the prototype fills the window, and only a small tab stays at the top. */
+.off header,.off figcaption{display:none}.off main{padding:0}.off .box{border-radius:0}
+#show{display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9;background:#111827;color:#fff;border-radius:0 0 10px 10px;padding:2px 14px 4px;font-size:12px;line-height:16px;opacity:.75}#show:hover,#show:focus-visible{opacity:1;background:#111827}.off #show{display:block}
+</style></head><body>
+<header><a class="back" href="index.html">All flows</a><nav aria-label="Topic" id="topics"></nav><div class="seg" role="group" aria-label="Version" id="modes"></div><button id="hide">Hide bar</button></header><button id="show">Show bar</button>
+<main><figure id="f0"><figcaption><b>Today</b><span></span></figcaption><div class="box"><iframe title="Admin Users today"></iframe></div></figure>
+<figure id="f1"><figcaption><b>New design</b><span></span></figcaption><div class="box"><iframe title="New design of Admin Users"></iframe></div></figure></main>
+<script>
+/* [id, label, today: start and caption, new design: flow and caption] */
+const T = [
+  ['list','List of users','','People are listed inside each role.','users','One row per person, with search.'],
+  ['add','Add a user','add-user','Only works for someone who already has an Agent Portal or Client Portal account.','invite','Sends an email invitation.'],
+  ['change','Change a role','','There’s no way to change a role. You add the person to the new role, then remove them from the old one.','change','Change role is in each person’s menu.'],
+  ['remove','Remove a user','remove','Removes the person from one role only.','remove','Removes all access, with an optional reason and an email code.'],
+  ['history','History','','No screen shows who changed access, or who was removed.','history','A tab next to Roles. Every change to users and roles is listed, newest first.'],
+  ['roles','All roles','','Access is written as lines of text.','roles','A tab next to Users. Each role is a column, so you can compare them.'],
+  ['create','Create a role','add-role','','add-role',''],
+  ['edit','Edit a role','edit-role','Saves straight away.','edit-role','Shows what will change, then asks for an email code.'],
+  ['delete','Delete a role','delete-role','If people still have the role, you get an error. You have to remove them from it one by one first.','delete-used','Everyone with this role gets a new one first.'],
+  ['pages','Other pages',null,'','vo-agents','Use the button at the bottom right to switch between Edit and View only.'],
+];
+const MODES = [['today','Today'],['new','New design'],['both','Side by side']], $ = id => document.getElementById(id), F = [$('f0'), $('f1')];
+/* Every flow on the start page opens here too: #flow/version. This says which topic each flow belongs to. */
+const OWN = [[/^(users|details|no-|role-filter)/,'list'],[/^(invite|pending|expired|join|link-)/,'add'],[/^(change|code-)/,'change'],[/^remove/,'remove'],[/^history/,'history'],[/^roles$/,'roles'],[/^(add-role|role-used)$/,'create'],[/^edit-role$/,'edit'],[/^delete-/,'delete'],[/^(pg|vo)-/,'pages']];
+/* Today's page is made from private code, so it stays on Mai's computer. Online, only the new design shows. */
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+let id, t, m;
+function read(){ [id, m] = location.hash.slice(1).split('/'); t = T.some(x => x[0] === id) ? id : (OWN.find(o => o[0].test(id)) || [0,'list'])[1]; if(!id) id = t; if(!LOCAL || !MODES.some(x => x[0] === m)) m = 'new'; }
+const btns = (el, list, on, pick) => { el.innerHTML = ''; list.forEach(x => { const b = document.createElement('button'); b.textContent = x[1]; b.setAttribute('aria-pressed', x[0] === on); b.onclick = () => pick(x[0]); el.append(b); }); };
+function load(){ const x = T.find(x => x[0] === t);
+  [['current/index.html' + (x[2] ? '?open=' + x[2] : ''), x[3]], ['admin.html?flow=' + (id === t ? x[4] : id), x[5]]].forEach(([u, c], i) => { if(!i && !LOCAL) return; F[i].querySelector('iframe').contentWindow.location.replace(new URL(u, location.href)); F[i].querySelector('span').textContent = c; }); }
+function bar(){ const only = T.find(x => x[0] === t)[2] === null; if(only || !LOCAL) m = 'new'; $('modes').hidden = only || !LOCAL; btns($('topics'), T, t, v => { id = t = v; load(); bar(); }); btns($('modes'), MODES, m, v => { m = v; bar(); }); F[0].hidden = m === 'new'; F[1].hidden = m === 'today'; history.replaceState(null, '', '#' + id + '/' + m); fit(); }
+/* The new design works from 900 wide, and today's page from 1280. They shrink to fit when there's less room. Side by side, both use the same scale. */
+function fit(){ F.forEach(f => { const b = f.querySelector('.box'), w = b.clientWidth, h = b.clientHeight, s = Math.min(1, w / (m === 'both' ? 1360 : f === F[1] ? 900 : 1280)); if(w) f.querySelector('iframe').style.cssText = `width:${w/s}px;height:${h/s}px;transform:scale(${s})`; }); }
+/* The bar stays hidden or shown the next time you open the page. */
+const KEY = 'admin-users-bar';
+function show(on, focus){ document.body.classList.toggle('off', !on); try{ localStorage.setItem(KEY, on ? 'on' : 'off'); }catch(e){} fit(); if(focus) $(on ? 'hide' : 'show').focus({focusVisible:false}); }
+$('hide').onclick = () => show(false, true); $('show').onclick = () => show(true, true);
+addEventListener('resize', fit); addEventListener('hashchange', () => { read(); bar(); load(); });
+read(); bar(); let saved = null; try{ saved = localStorage.getItem(KEY); }catch(e){} show(saved !== 'off'); load();
+</script></body></html>

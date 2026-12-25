@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin Users prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<link rel="stylesheet" href="assets/shared.css?v=56">
+<style>
+body{background:#f4f6f8;color:#101828;min-height:100vh}
+main{max-width:1160px;margin:0 auto;padding:56px 24px 80px}
+main>img{width:110px;display:block;margin-bottom:28px}
+h1{font-size:36px;line-height:44px;font-weight:700;color:#1d1d41;margin:0 0 8px}.lead{margin:0 0 20px;font-size:18px;line-height:26px;color:#344054;max-width:36em}
+.go{display:inline-block;background:#444ce7;color:#fff;text-decoration:none;font-weight:500;border-radius:8px;padding:12px 20px}.go:hover{background:#3538cd}.go.alt{background:#fff;color:#444ce7;box-shadow:inset 0 0 0 1px #a4bcfd;margin-left:8px}.go.alt:hover{background:#eef4ff}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;align-items:start}
+section{background:#fff;border-radius:12px;padding:24px 12px 12px;border:1px solid #e4e7ec}h2{font-size:20px;line-height:28px;font-weight:600;margin:0 12px 2px;color:#1d1d41}section p{margin:0 12px 8px;font-size:14px;line-height:20px;color:#667085}section small{display:block;margin:0 12px 4px;font-size:14px;line-height:20px;font-weight:600;color:#3538cd}
+section a{display:block;padding:9px 12px;border-radius:8px;color:#344054;text-decoration:none;line-height:21px}section a:hover{background:#eef4ff;color:#3538cd}
+.two{display:flex;align-items:center;padding-left:12px;line-height:21px;color:#344054}.two span{flex:1}section .two a{color:#444ce7;padding:9px 10px}
+h3{font-size:18px;font-weight:600;margin:40px 0 8px}ul{margin:0;padding-left:20px;line-height:24px;color:#344054;max-width:50em}li+li{margin-top:6px}
+@media(max-width:1080px){.cols{grid-template-columns:1fr 1fr}}@media(max-width:640px){.cols{grid-template-columns:1fr}main{padding-top:36px}}
+[hidden]{display:none!important}</style></head><body><main>
+<img src="assets/logo.png" alt="Agents Only">
+<h1>Admin Users</h1><p class="lead">Who can open the Admin Portal, and what they can do in it. Open the prototype as the Super Admin, or review the flows below in order.</p>
+<a class="go" href="compare.html#list/new">Open the prototype</a> <a class="go alt" id="cmp" href="compare.html#list/both" hidden>Compare with today</a>
+<div class="cols" id="c"></div>
+<h3>How to use it</h3>
+<ul><li>Click through it like the real product. Fields, pop-ups and errors all work.</li><li>The dark bar at the top isn’t part of the design. It opens each topic, and switches between today’s page and the new design. Select “Hide bar” to see only the product.</li><li>The dark buttons at the bottom right aren’t part of the design. “Design notes” shows the rules and assumptions for each screen. “Prototype” lets you sign in as someone else, come back to this list or start over.</li><li>For email codes, any 6 digits work. Enter 000000 to see the error.</li><li>The other pages show what people with Edit and with View only see. Switch between them with the dark “Edit / View only” button at the bottom right. Tabs, searches, fields and switches work, but most other buttons don’t.</li><li>Made for computer screens, 900 pixels wide or more.</li></ul>
+</main><script src="assets/flows.js?v=56"></script><script>document.getElementById('cmp').hidden=!/^(localhost|127\.0\.0\.1)$/.test(location.hostname);document.getElementById('c').innerHTML=FLOWS.map((g,i)=>`<section><small>Step ${i+1}</small><h2>${g[0]}</h2><p>${g[1]}</p>${g[2].map(f=>f[2]?`<div class="two"><span>${f[1]}</span><a href="compare.html#${f[0]}/new" aria-label="${f[1]}: Edit">Edit</a><a href="compare.html#${f[2]}/new" aria-label="${f[1]}: View only">View only</a></div>`:`<a href="compare.html#${f[0]}/new">${f[1]}</a>`).join('')}</section>`).join('')</script></body></html>
