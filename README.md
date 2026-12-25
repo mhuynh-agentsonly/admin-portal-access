@@ -1,17 +1,25 @@
-# Admin Users prototype
+# Admin Portal access and roles prototype
 
-A clickable prototype of who can open the Agents Only Admin Portal and what they can do in it. All people are made up. Nothing is sent or saved outside your browser.
+Clickable prototype of who can open the Admin Portal and what they can do in it. All people are made up. Plain HTML, CSS and JavaScript, no build step.
 
-Open `index.html` for a list of every flow.
+**Open it:** https://mhuynh-agentsonly.github.io/admin-portal-access/
 
-Every flow opens in `compare.html`. Its top bar opens each topic, and **Hide bar** leaves only the product on screen.
+## Pages
 
-To open it on your computer, run `python3 serve.py`, then go to http://localhost:4174/compare.html. There, the top bar also compares the new design with today's page. Today's page isn't in this repo.
+| Page | What it shows | Link |
+| --- | --- | --- |
+| Start page | A list of every flow, in order | https://mhuynh-agentsonly.github.io/admin-portal-access/ |
+| Users | Everyone who can open the Admin Portal, with their role. Invite someone, change their role or remove them | https://mhuynh-agentsonly.github.io/admin-portal-access/compare.html#users/new |
+| Roles | What each role can view or edit. Create, edit or delete a role | https://mhuynh-agentsonly.github.io/admin-portal-access/compare.html#roles/new |
+| History | Who changed access, and when | https://mhuynh-agentsonly.github.io/admin-portal-access/compare.html#history/new |
+| Accept an invitation | The email, account and code pages the invited person sees | https://mhuynh-agentsonly.github.io/admin-portal-access/compare.html#join/new |
+| Other Admin Portal pages | What people with Edit and with View only see on each page | https://mhuynh-agentsonly.github.io/admin-portal-access/compare.html#vo-agents/new |
 
+## How to use it
+
+- The bar at the top jumps between topics. **Hide bar** leaves only the product on screen.
 - **Design notes** (bottom right) shows the rules and assumptions for the current screen.
-- **Prototype** (bottom right) lets you sign in as another role, go back to the list of flows or start over. These buttons aren’t part of the design.
+- **Prototype** (bottom right) lets you sign in as another role or start over. These buttons aren't part of the design.
 - For email codes, any 6 digits work. Enter 000000 to see the error.
-- The other pages show what people with Edit and with View only see. The **Edit / View only** button at the bottom right switches between them. Tabs, searches, fields and switches work, but most other buttons don’t.
-- The new design works from 900 pixels wide.
 
-Plain HTML, CSS and JavaScript, with no build step. The other pages are in `assets/pages.js`. The flow list is in `assets/flows.js`, and the notes are in `assets/notes.js`.
+The client side of this work lives in [client-portal-access](https://github.com/mhuynh-agentsonly/client-portal-access).
