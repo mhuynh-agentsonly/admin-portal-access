@@ -3,9 +3,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Admin Users prototype</title>
+<script>
+/* The top bar compares the new design with today's page, which stays on Mai's computer. Online there's nothing to compare, so links open the prototype itself. */
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+if(!LOCAL){ const f = location.hash.slice(1).split('/')[0]; document.documentElement.style.display = 'none';
+  location.replace('admin.html?flow=' + encodeURIComponent({list:'users',add:'invite',create:'add-role',edit:'edit-role',delete:'delete-used',pages:'vo-agents'}[f] || f || 'users')); }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
-<link rel="stylesheet" href="assets/shared.css?v=56">
+<link rel="stylesheet" href="assets/shared.css?v=57">
 <style>
 body{height:100vh;display:flex;flex-direction:column;background:#111827;color:#fff;font-size:14px;line-height:20px;overflow:hidden}
 header{display:flex;align-items:center;gap:16px;padding:10px 16px;flex-wrap:wrap}
@@ -42,14 +48,12 @@ const T = [
 const MODES = [['today','Today'],['new','New design'],['both','Side by side']], $ = id => document.getElementById(id), F = [$('f0'), $('f1')];
 /* Every flow on the start page opens here too: #flow/version. This says which topic each flow belongs to. */
 const OWN = [[/^(users|details|no-|role-filter)/,'list'],[/^(invite|pending|expired|join|link-)/,'add'],[/^(change|code-)/,'change'],[/^remove/,'remove'],[/^history/,'history'],[/^roles$/,'roles'],[/^(add-role|role-used)$/,'create'],[/^edit-role$/,'edit'],[/^delete-/,'delete'],[/^(pg|vo)-/,'pages']];
-/* Today's page is made from private code, so it stays on Mai's computer. Online, only the new design shows. */
-const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 let id, t, m;
-function read(){ [id, m] = location.hash.slice(1).split('/'); t = T.some(x => x[0] === id) ? id : (OWN.find(o => o[0].test(id)) || [0,'list'])[1]; if(!id) id = t; if(!LOCAL || !MODES.some(x => x[0] === m)) m = 'new'; }
+function read(){ [id, m] = location.hash.slice(1).split('/'); t = T.some(x => x[0] === id) ? id : (OWN.find(o => o[0].test(id)) || [0,'list'])[1]; if(!id) id = t; if(!MODES.some(x => x[0] === m)) m = 'new'; }
 const btns = (el, list, on, pick) => { el.innerHTML = ''; list.forEach(x => { const b = document.createElement('button'); b.textContent = x[1]; b.setAttribute('aria-pressed', x[0] === on); b.onclick = () => pick(x[0]); el.append(b); }); };
 function load(){ const x = T.find(x => x[0] === t);
-  [['current/index.html' + (x[2] ? '?open=' + x[2] : ''), x[3]], ['admin.html?flow=' + (id === t ? x[4] : id), x[5]]].forEach(([u, c], i) => { if(!i && !LOCAL) return; F[i].querySelector('iframe').contentWindow.location.replace(new URL(u, location.href)); F[i].querySelector('span').textContent = c; }); }
-function bar(){ const only = T.find(x => x[0] === t)[2] === null; if(only || !LOCAL) m = 'new'; $('modes').hidden = only || !LOCAL; btns($('topics'), T, t, v => { id = t = v; load(); bar(); }); btns($('modes'), MODES, m, v => { m = v; bar(); }); F[0].hidden = m === 'new'; F[1].hidden = m === 'today'; history.replaceState(null, '', '#' + id + '/' + m); fit(); }
+  [['current/index.html' + (x[2] ? '?open=' + x[2] : ''), x[3]], ['admin.html?flow=' + (id === t ? x[4] : id), x[5]]].forEach(([u, c], i) => { F[i].querySelector('iframe').contentWindow.location.replace(new URL(u, location.href)); F[i].querySelector('span').textContent = c; }); }
+function bar(){ const only = T.find(x => x[0] === t)[2] === null; if(only) m = 'new'; $('modes').hidden = only; btns($('topics'), T, t, v => { id = t = v; load(); bar(); }); btns($('modes'), MODES, m, v => { m = v; bar(); }); F[0].hidden = m === 'new'; F[1].hidden = m === 'today'; history.replaceState(null, '', '#' + id + '/' + m); fit(); }
 /* The new design works from 900 wide, and today's page from 1280. They shrink to fit when there's less room. Side by side, both use the same scale. */
 function fit(){ F.forEach(f => { const b = f.querySelector('.box'), w = b.clientWidth, h = b.clientHeight, s = Math.min(1, w / (m === 'both' ? 1360 : f === F[1] ? 900 : 1280)); if(w) f.querySelector('iframe').style.cssText = `width:${w/s}px;height:${h/s}px;transform:scale(${s})`; }); }
 /* The bar stays hidden or shown the next time you open the page. */
@@ -57,5 +61,5 @@ const KEY = 'admin-users-bar';
 function show(on, focus){ document.body.classList.toggle('off', !on); try{ localStorage.setItem(KEY, on ? 'on' : 'off'); }catch(e){} fit(); if(focus) $(on ? 'hide' : 'show').focus({focusVisible:false}); }
 $('hide').onclick = () => show(false, true); $('show').onclick = () => show(true, true);
 addEventListener('resize', fit); addEventListener('hashchange', () => { read(); bar(); load(); });
-read(); bar(); let saved = null; try{ saved = localStorage.getItem(KEY); }catch(e){} show(saved !== 'off'); load();
+if(LOCAL){ read(); bar(); let saved = null; try{ saved = localStorage.getItem(KEY); }catch(e){} show(saved !== 'off'); load(); }
 </script></body></html>
