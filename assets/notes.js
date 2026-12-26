@@ -185,7 +185,7 @@ const NOTES = {
   mailRole:['Email: role changed',['Sent when someone’s role changes, or when their role is deleted and they get a new one.','Lists the pages the new role can edit and view, so no one is surprised when pages appear or disappear.','Not sent when the role itself is edited, or to people who haven’t accepted their invitation yet.','Doesn’t say who changed the role, the same as the email about removed access.']],
   mailGone:['Email: access removed',['Assumption: the removed person gets an email. It doesn’t say why or who removed them.']],
   invited:['Invitation page',['Opening the link doesn’t give access. The person joins only after the email code is correct.']],
-  account:['Create account',['The email can’t be changed, because the invitation only works for that email.','Buttons and links on the sign-in pages are green, as in the design system. The background isn’t final.']],
+  account:['Create account',['The email can’t be changed, because the invitation only works for that email.','Buttons and links on the sign-in pages are green, as in the design system. The background is the photo on the live Admin login.']],
   haveAccount:['Sign in to accept',['Shown instead of Create account when the email already has an Agent Portal or Client Portal account. They use the same password for both portals.','Email and password are two steps, as on the live login page.','Devs need to confirm that one account can open both portals.']],
   joinCode:['Email code when joining',['Always needed to accept an invitation, the same as in the Client Portal.']],
   joined:['Joined the Admin Portal',['Open the first page in the side menu that the role can open.']],
