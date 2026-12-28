@@ -21,7 +21,8 @@ const NOTES = {
   details:['User details',[
     'Opens from the options menu in the user’s row.',
     'Permissions come from the role. They can’t be changed for one person.',
-    'Pages are grouped by what the role can do: Can edit, Can view and No access. A group with no pages doesn’t show.']],
+    'Pages are grouped by what the role can do: Can edit, Can view and No access. A group with no pages doesn’t show.',
+    'Change role opens on top. Back, X and Escape go back to User details. After the role is changed, both pop-ups close.']],
   detailsInv:['Invitation details',['Shows when the invitation expires. To change the role, revoke the invitation and send a new one.']],
   invite:['Invite New',[
     'Only @agentsonly.com and @tp.com emails can be invited.',

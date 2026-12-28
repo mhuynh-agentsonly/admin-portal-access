@@ -365,6 +365,8 @@ function tryLink(v){
   st.link = ''; Object.assign(u, v === 'expired' ? {s:'Expired',exp:days(-1)} : {s:'Invited',exp:days(7)}); st.guest = {...u}; if(v !== 'revoked') st.users.push(u);
   A = {}; ui.next = null; untoast(); if(path().startsWith('invite')) go('invite'); render();
 }
+/* User details stays open under Change role and its code step. X and Escape there go back to it. */
+const under = m => { for(let o = m.prev; o; o = o.prev) if(o.t === 'details') return o; return null; };
 const askCode = (f, extra={}) => { M = {t:'code',for:f,prev:M,e:M.e,code:'',...extra}; };
 const finish = {
   person: o => { const u = by(o.e), was = u.role; u.role = o.role; record('change',{u:per1(u),a:was,b:o.role}); M = null; toast(`${u.n}’s role is now ${o.role}.`); if(u.s === 'Active') changed(u, was); },
@@ -398,7 +400,7 @@ const act = {
   lvl: v => { const [i,l] = v.split(',').map(Number); M.p[i] = l; }, review: () => { if(!ready.role()) return missing(); if(onlyDesc()) return finish.role(M); M.t = 'confirm'; M.tried = false; }, backform: () => { M.t = 'edit'; M.tried = false; },
   docreate: () => { if(!ready.role()) return missing(); const n = tidy(M.name), b = M.from; record('rcreate',{role:n,d:tidy(M.d),p:M.p.slice()}); st.roles.push({n,d:tidy(M.d),p:M.p,by:meU().n,at:new Date().toISOString().slice(0,10)}); M = b || null; if(b && b.t === 'del') b.mv[b.at] = n; else if(b) b.role = n; toast(`${n} role created.`); if(!b) setTimeout(() => { const t = $('rt'); if(t) t.scrollTo({left:t.scrollWidth,behavior:'smooth'}); }, 60); },
   apply: () => needsCode() ? askCode('role') : finish.role(M), del: () => { M.t = 'del'; M.mv = M.mv || {}; M.tried = false; }, mvrole: v => { M.mv[ui.menu.slice(3)] = v; ui.menu = null; }, delgo: () => !ready.del() ? missing() : needsCode() && movers(M.old).length ? askCode('del') : finish.del(M), dodelete: () => finish.del({...M,mv:{}}),
-  close: () => { M = M.prev || M.from || null; ui.menu = null; }, closeall: () => { M = M && M.from || null; ui.menu = null; }, askagain: () => { st.codeOk = null; },
+  close: () => { M = M.prev || M.from || null; ui.menu = null; }, closeall: () => { M = M && (M.from || under(M)) || null; ui.menu = null; }, askagain: () => { st.codeOk = null; },
   accept: () => go(HASACCT.includes(guest().e) ? 'invite/login' : 'invite/create'), iemail: () => go('invite/password'), ilogin: () => { A.tried = true; if(A.pw){ st.newName = ''; go('invite/code'); } }, mkacct: () => { A.tried = true; if(A.name.trim() && pwOk(A.pw) && A.pw === A.pw2){ st.newName = tidy(A.name); go('invite/code'); } }, switch: () => { st.link = ''; }, openinv: () => { ui.next = null; untoast(); go('invite'); },
   acode: () => { if(!/^\d{6}$/.test(A.code||'')){ A.tried = true; return; } if(A.code === '000000'){ A.err = true; return; }
     if(path() === 'login/code'){ st.peek = false; st.me = (by(st.loginAs)||{e:st.loginAs}).e; return act.home(); }
