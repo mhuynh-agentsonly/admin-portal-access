@@ -203,7 +203,7 @@ function modal(){
     const r = role(u.role), sa = r.n === SA, row = (v, i, l) => list(r.p,v) ? `<div${v?'':' class="no"'}><dt>${ic(i,'m')}${l}</dt><dd>${sa ? 'Every page, including Admin Users' : list(r.p,v)}</dd></div>` : '';
     const from = u.by ? `Invited by ${esc(u.by)}.` : 'There’s no record of who invited them.', until = u.s === 'Active' ? '' : ` The invitation ${u.s === 'Invited' ? 'expires' : 'expired'} on ${fmt(u.exp)}.`;
     return dlg('User details',`<div class="pp1"><span class="av l">${esc(ini(u.n))}</span><div><b>${esc(u.n)}${u.s==='Active'?'':badge(u)}</b><span>${esc(u.e)}</span></div></div>
-    <section class="uac" aria-label="Role and access"><div class="uah"><div><small>Role</small><b>${esc(r.n)}</b>${r.d?`<p>${esc(r.d)}</p>`:''}</div>${u.s!=='Active'?'':`<button type="button" class="btn sm" data-a="change" data-v="${esc(u.e)}">Change role</button>`}</div><dl>${row(2,'edit','Can edit')}${row(1,'eye','Can view')}${row(0,'slash','No access')}</dl></section>
+    <section class="uac" aria-label="Role and access"><div class="uah"><div><b><span class="vh">Role: </span>${esc(r.n)}</b>${r.d?`<p>${esc(r.d)}</p>`:''}</div>${u.s!=='Active'?'':`<button type="button" class="btn sm" data-a="change" data-v="${esc(u.e)}">Change role</button>`}</div><dl>${row(2,'edit','Can edit')}${row(1,'eye','Can view')}${row(0,'slash','No access')}</dl></section>
     <p class="by1">${from}${until}</p>`,'');
   }
   if(M.t === 'invite'){
