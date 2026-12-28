@@ -151,7 +151,6 @@ function mailBad(s){ if(!okMail(s)) return 'format'; const u = by(s), e = s.trim
 const kv = (a, b) => `<div class="kv"><small>${a}</small><b>${esc(b)}</b></div>`;
 const list = (p, v) => MODS.filter((_,i) => p[i] === v).join(', ');
 const summary = n => { const p = role(n).p; return `<div class="sum"><div class="cap">What this role can access</div>${list(p,2)?kv('Can edit',list(p,2)+(n===SA?', Admin Users':'')):''}${list(p,1)?kv('Can view',list(p,1)):''}${list(p,0)?kv('No access',list(p,0)):''}</div>`; };
-const permList = (p, sa) => `<ul class="pl">${MODS.map((m,i)=>p[i]?`<li>${m}<span class="bdg s ${p[i]===1?'vw':'ed'}">${LV[p[i]]}</span></li>`:'').join('')}${sa?'<li>Admin Users<span class="bdg s ed">Edit</span></li>':''}</ul>`;
 const SAWARN = n => `<div class="al" role="status">${im('alert')}<div><b>Full access</b>${esc(n)} will be able to edit everything in the Admin Portal, including who has access.</div></div>`;
 const table3 = (h, rows) => `<div class="chg"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr>${x.map(y=>`<td>${esc(y)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`, changes = rows => table3(['Permission','Before','After'], rows);
 const delta = (a, b) => MODS.map((m,i)=>[m,LV[a[i]],LV[b[i]]]).filter(x=>x[1]!==x[2]);
@@ -201,8 +200,11 @@ function modal(){
     : dlg('Turn on Island Browser?','<p>This starts right away. Agents using another browser will be blocked from this project until they switch to Island Browser. They can’t open any websites there until you add at least 1.</p>', foot('Cancel','Turn on','islgo'),'n');
   if(M.t === 'hist') return historyDlg();
   if(M.t === 'details'){
-    const r = role(u.role);
-    return dlg('User details',`<div class="pp1"><span class="av l">${esc(ini(u.n))}</span><div><b>${esc(u.n)}</b><span>${esc(u.e)}</span></div></div><div class="g2">${kv('Invited by',u.by||'Not recorded')}${u.s==='Active'?'':kv(u.s==='Invited'?'Invitation expires':'Invitation expired',fmt(u.exp))}</div><div class="kvh"><div class="kv"><small>Role</small><b>${esc(r.n)}</b>${r.d?`<div class="hint">${esc(r.d)}</div>`:''}</div>${u.s!=='Active'?'':`<button type="button" class="btn sm" data-a="change" data-v="${esc(u.e)}">Change role</button>`}</div><div><span class="lb">Permissions</span>${permList(r.p,r.n===SA)}${list(r.p,0)?`<div class="hint">No access: ${list(r.p,0)}</div>`:''}</div>`,'');
+    const r = role(u.role), sa = r.n === SA, row = (v, i, l) => list(r.p,v) ? `<div${v?'':' class="no"'}><dt>${ic(i,'m')}${l}</dt><dd>${sa ? 'Every page, including Admin Users' : list(r.p,v)}</dd></div>` : '';
+    const from = u.by ? `Invited by ${esc(u.by)}.` : 'There’s no record of who invited them.', until = u.s === 'Active' ? '' : ` The invitation ${u.s === 'Invited' ? 'expires' : 'expired'} on ${fmt(u.exp)}.`;
+    return dlg('User details',`<div class="pp1"><span class="av l">${esc(ini(u.n))}</span><div><b>${esc(u.n)}${u.s==='Active'?'':badge(u)}</b><span>${esc(u.e)}</span></div></div>
+    <section class="uac" aria-label="Role and access"><div class="uah"><div><small>Role</small><b>${esc(r.n)}</b>${r.d?`<p>${esc(r.d)}</p>`:''}</div>${u.s!=='Active'?'':`<button type="button" class="btn sm" data-a="change" data-v="${esc(u.e)}">Change role</button>`}</div><dl>${row(2,'edit','Can edit')}${row(1,'eye','Can view')}${row(0,'slash','No access')}</dl></section>
+    <p class="by1">${from}${until}</p>`,'');
   }
   if(M.t === 'invite'){
     const bad = M.email.trim() ? (M.seen ? MAIL[mailBad(M.email)] : '') : M.tried ? 'Enter an email address.' : '';
