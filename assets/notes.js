@@ -8,6 +8,7 @@ const NOTES = {
     'A small Invited or Expired label shows only for people who haven’t accepted yet. Expired means the invitation ran out.',
     'Search looks at names and emails, and the list changes while typing.',
     'The role filter sits at the right edge, under Invite New. It works like the filters on the live site: people can search it, tick more than one role, then select OK. Reset shows everyone again. Closing the list without OK changes nothing.',
+    'The role filter only shows roles that someone in the list has. This includes people who haven’t accepted their invitation yet.',
     'Search and the role filter work together. Someone shows only if they match both.',
     'Assumption: each person has one role.',
     'Assumption: sorted by name, A to Z, when the page opens.',
