@@ -60,6 +60,7 @@ h1{font-size:32px;line-height:48px;font-weight:700;color:var(--title);margin:0 0
 .f{display:block}.f>span,.lb{display:block;font-size:14px;line-height:20px;font-weight:500;color:var(--g700);margin-bottom:6px}
 .in{width:100%;border:1px solid var(--g300);border-radius:8px;padding:9px 13px;background:#fff;line-height:21px;height:41px}.in::placeholder{color:var(--g500);opacity:1}.in:focus{outline:0;border-color:#a4bcfd;box-shadow:0 0 0 4px var(--ring)}.in:disabled{background:var(--g50);color:var(--g500)}
 textarea.in{height:154px;resize:vertical;display:block}
+.in.outbox{height:auto;background:var(--g50);border-color:var(--g200);white-space:pre-wrap;overflow-wrap:anywhere}
 .in.bad,.sel.bad>button{border-color:var(--err-3)}.in.bad:focus{box-shadow:0 0 0 4px #fee4e2}
 .hint{font-size:14px;line-height:20px;color:var(--g500);margin-top:6px}.hint.bad{color:var(--err)}
 .lk{border:0;background:none;padding:0;color:var(--pri);font-weight:500;font-size:inherit;line-height:inherit}.lk:hover{text-decoration:underline}.hint.bad .lk{color:inherit;text-decoration:underline}

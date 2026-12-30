@@ -128,7 +128,8 @@ const NOTES = {
     'Island Browser can’t be switched in Details. The link opens the Island Browser tab, where the switch is.',
     'Adding websites isn’t part of this prototype. The full flow is in the Island Browser prototype.',
     'Transcripts are kept for 60 days (AOP-10460). In Ticket Downloader, expired tickets show an error and the others still download. Try 100482 and 100517. Any other number, such as 100613, still downloads.',
-    'AI Config, Placeholder Preview: a contact with an expired transcript shows an error and no prompt. Try 100482, 100517 or CT-0874. Any other number, such as 100613, still previews.']],
+    'AI Config, Placeholder Preview: a contact with an expired transcript shows an error and no prompt. Try 100482, 100517 or CT-0874. Any other number, such as 100613, still previews.',
+    'AI Config, Placeholder Preview: Prompt is a result, so it’s a gray read-only box that grows with the text, and the text can still be selected and copied. On the live site it looks like a normal text box but ignores typing, and it has no label.']],
   'Projects:v':['Projects: View only',[
     'Fields can’t be typed in. Pencils and the save, import, create and delete buttons are hidden, and switches show as a label.',
     'Changing the project and downloading files still work.',
