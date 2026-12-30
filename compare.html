@@ -11,7 +11,7 @@ if(!LOCAL){ const f = location.hash.slice(1).split('/')[0]; document.documentEle
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
-<link rel="stylesheet" href="assets/shared.css?v=66">
+<link rel="stylesheet" href="assets/shared.css?v=70">
 <style>
 body{height:100vh;display:flex;flex-direction:column;background:#111827;color:#fff;font-size:14px;line-height:20px;overflow:hidden}
 header{display:flex;align-items:center;gap:16px;padding:10px 16px;flex-wrap:wrap}
@@ -47,7 +47,7 @@ const T = [
 ];
 const MODES = [['today','Today'],['new','New design'],['both','Side by side']], $ = id => document.getElementById(id), F = [$('f0'), $('f1')];
 /* Every flow on the start page opens here too: #flow/version. This says which topic each flow belongs to. */
-const OWN = [[/^(users|details|no-|role-filter)/,'list'],[/^(invite|pending|expired|join|link-)/,'add'],[/^(change|code-)/,'change'],[/^remove/,'remove'],[/^history/,'history'],[/^roles$/,'roles'],[/^(add-role|role-used)$/,'create'],[/^edit-role$/,'edit'],[/^delete-/,'delete'],[/^(pg|vo)-/,'pages']];
+const OWN = [[/^(users|details|no-|role-filter)/,'list'],[/^(invite|pending|expired|join|link-)/,'add'],[/^(change|code-)/,'change'],[/^remove/,'remove'],[/^history/,'history'],[/^roles$/,'roles'],[/^(add-role|role-used)$/,'create'],[/^edit-role$/,'edit'],[/^delete-/,'delete'],[/^(pg|vo|tx)-/,'pages']];
 let id, t, m;
 function read(){ [id, m] = location.hash.slice(1).split('/'); t = T.some(x => x[0] === id) ? id : (OWN.find(o => o[0].test(id)) || [0,'list'])[1]; if(!id) id = t; if(!MODES.some(x => x[0] === m)) m = 'new'; }
 const btns = (el, list, on, pick) => { el.innerHTML = ''; list.forEach(x => { const b = document.createElement('button'); b.textContent = x[1]; b.setAttribute('aria-pressed', x[0] === on); b.onclick = () => pick(x[0]); el.append(b); }); };

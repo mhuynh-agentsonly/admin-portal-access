@@ -52,8 +52,7 @@ const NOTES = {
   codeErr:['Email code: wrong code',['One message for wrong and expired codes.']],
   remove:['Remove user',[
     'The person is signed out everywhere in the Admin Portal straight away.',
-    'The reason is optional. Only Super Admins can see it, in History.',
-    'Pia still has to confirm that the reason is optional.']],
+    'The reason is optional. The removed person doesn’t see it.']],
   history:['History tab',[
     'Only Super Admins can open it.',
     'It lists every change to users and roles, newest first. Sign-ins and changes on other pages aren’t listed.',
@@ -127,7 +126,9 @@ const NOTES = {
     'Details and Island Browser follow the Island Browser design in Figma (option 2). The other tabs use the wording of the live site in the same style.',
     'Billing Name and Billing Address are text with a pencil. Each one is saved on its own.',
     'Island Browser can’t be switched in Details. The link opens the Island Browser tab, where the switch is.',
-    'Adding websites isn’t part of this prototype. The full flow is in the Island Browser prototype.']],
+    'Adding websites isn’t part of this prototype. The full flow is in the Island Browser prototype.',
+    'Transcripts are kept for 60 days (AOP-10460). In Ticket Downloader, expired tickets show an error and the others still download. Try 100482 and 100517. Any other number, such as 100613, still downloads.',
+    'AI Config, Placeholder Preview: a contact with an expired transcript shows an error and no prompt. Try CT-0874.']],
   'Projects:v':['Projects: View only',[
     'Fields can’t be typed in. Pencils and the save, import, create and delete buttons are hidden, and switches show as a label.',
     'Changing the project and downloading files still work.',

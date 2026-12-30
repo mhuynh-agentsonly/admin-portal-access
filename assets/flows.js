@@ -55,5 +55,10 @@ const FLOWS = [
     ['pg-platformrates','Platform Rates','vo-platformrates'],
     ['pg-countryadmin','Country Admin','vo-countryadmin'],
     ['pg-viewasuser','View as User','vo-viewasuser'],
-    ['pg-aiassistants','AI Assistants','vo-aiassistants']]]
+    ['pg-aiassistants','AI Assistants','vo-aiassistants']]],
+  ['Expired transcripts', 'Transcripts older than 60 days', [
+    ['tx-ok','Ticket Downloader: ticket still available'],
+    ['tx-ticket','Ticket Downloader: expired ticket'],
+    ['tx-some','Ticket Downloader: some tickets expired'],
+    ['tx-preview','AI Config: preview with an expired contact']]]
 ];
