@@ -60,5 +60,6 @@ const FLOWS = [
     ['tx-ok','Ticket Downloader: ticket still available'],
     ['tx-ticket','Ticket Downloader: expired ticket'],
     ['tx-some','Ticket Downloader: some tickets expired'],
+    ['tx-all','Ticket Downloader: all tickets expired'],
     ['tx-preview','AI Config: preview with an expired contact']]]
 ];
