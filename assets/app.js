@@ -417,6 +417,12 @@ const act = {
   fill: () => { if(M && M.t === 'invite') Object.assign(M, by('tjordan@agentsonly.com') ? {name:'Robin Ellis',email:'rellis@tp.com',role:'Finance'} : {name:'Taylor Jordan',email:'tjordan@agentsonly.com',role:'Operations'}); else if(M) Object.assign(M,{name:role('Reporting')?'Support':'Reporting',d:role('Reporting')?'Help agents with account and country questions.':'Check agent and referral numbers.',p:pm({Agents:1,'Country Admin':2,'Platform Rates':1,Referrals:2})}); else { if(path() === 'login') A.email = 'jsmith@agentsonly.com'; else A.pw = A.pw2 = 'Welcome2026!'; } }
 };
 function clean(){ M = null; A = {}; V = {}; Object.assign(ui,{tabs:{},found:{},agent:null,rf:[],rd:[],rq:'',hf:[],hq:'',hs:'desc',hp:1}); back = null; untoast(); Object.assign(ui,{sort:'asc',q:'',menu:null,page:1,per:10,key:'',next:null,off:''}); }
+/* Signed in as: stay on the page if this person can open it. If not, start clean on their first page. */
+function sameplace(){
+  const at = path();
+  if(!perms() || !/^(page\/|users$|roles$|history$)/.test(at) || denied(at)){ clean(); return act.home(); }
+  st.link = ''; M = null; A = {}; back = null; untoast(); Object.assign(ui,{menu:null,key:'',next:null,off:''});
+}
 const taylor = s => { record('invite',{at:s==='Invited'?Date.now():days(-8),u:{n:'Taylor Jordan',e:'tjordan@agentsonly.com'},role:'Operations'}); const u = {n:'Taylor Jordan',e:'tjordan@agentsonly.com',role:'Operations',by:'Jane Smith',s,exp:days(s==='Expired'?-1:7)}; st.users.push(u); st.invite = u.e; st.guest = {...u}; };
 const slug = m => m.toLowerCase().replace(/ /g,'');
 function start(id){
@@ -467,7 +473,7 @@ document.addEventListener('input', e => {
 let down = false; document.addEventListener('pointerdown', () => { down = true; }, true); document.addEventListener('pointerup', () => setTimeout(() => { down = false; }, 0), true);
 const later = f => { if(down) setTimeout(() => later(f), 30); else f(); };
 document.addEventListener('focusout', e => { if(e.target.dataset.i === 'M.email') later(() => { if(M && M.t === 'invite' && !M.seen && M.email){ M.seen = true; render(); } }); });
-document.addEventListener('change', e => { const s = e.target.dataset.s, v = e.target.value; if(s === 'link') return tryLink(v); if(s === 'code'){ st.codeOk = v === 'yes' ? {e:st.me,at:Date.now()} : null; render(); } if(s === 'me' && v){ st.peek = v === '*'; if(!st.peek) st.me = v; protoOpen = false; clean(); act.home(); render(); } });
+document.addEventListener('change', e => { const s = e.target.dataset.s, v = e.target.value; if(s === 'link') return tryLink(v); if(s === 'code'){ st.codeOk = v === 'yes' ? {e:st.me,at:Date.now()} : null; render(); } if(s === 'me' && v){ st.peek = v === '*'; if(!st.peek) st.me = v; protoOpen = false; sameplace(); render(); } });
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){ if(protoOpen){ protoOpen = false; return tools(); } if(ui.menu){ ui.menu = null; return render(); } if(M){ act.closeall(); render(); } return; }
   if(e.key === 'Enter' && e.target.matches('[data-enter]')){ e.preventDefault(); const f = e.target.closest('.fnd'); (f ? f.querySelector('[data-a=find]') : e.target.nextElementSibling).click(); return; }
